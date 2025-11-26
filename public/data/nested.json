@@ -1,0 +1,194 @@
+{
+  "status": "success",
+  "timestamp": "2025-11-25T12:30:00Z",
+  "data": {
+    "user": {
+      "id": 142,
+      "name": "Ali Raza",
+      "email": "ali@example.com",
+      "roles": [
+        {
+          "roleName": "admin",
+          "permissions": [
+            "read_users",
+            "edit_users",
+            "delete_orders",
+            "view_reports"
+          ],
+          "modules": [
+            {
+              "moduleId": "dashboard",
+              "widgets": [
+                {
+                  "widgetId": 1,
+                  "settings": {
+                    "refreshInterval": 30,
+                    "filters": ["today", "weekly"]
+                  }
+                },
+                {
+                  "widgetId": 2,
+                  "settings": {
+                    "refreshInterval": 60,
+                    "filters": ["monthly", "yearly"]
+                  }
+                }
+              ]
+            },
+            {
+              "moduleId": "sales",
+              "widgets": [
+                {
+                  "widgetId": 10,
+                  "settings": {
+                    "charts": [
+                      {
+                        "type": "bar",
+                        "dataPoints": [45, 67, 89, 23]
+                      },
+                      {
+                        "type": "line",
+                        "dataPoints": [12, 34, 56, 78]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "addresses": [
+        {
+          "type": "home",
+          "location": {
+            "country": "Pakistan",
+            "city": "Karachi",
+            "geo": {
+              "lat": 24.8607,
+              "lng": 67.0011,
+              "nearby": [
+                { "place": "Park", "distanceKM": 1.2 },
+                { "place": "Mall", "distanceKM": 2.5 }
+              ]
+            }
+          }
+        },
+        {
+          "type": "office",
+          "location": {
+            "country": "Pakistan",
+            "city": "Karachi",
+            "geo": {
+              "lat": 24.8615,
+              "lng": 67.0099,
+              "nearby": [{ "place": "Bus Stop", "distanceKM": 0.8 }]
+            }
+          }
+        }
+      ]
+    },
+
+    "orders": [
+      {
+        "orderId": 9001,
+        "date": "2025-11-20",
+        "amount": 6500,
+        "currency": "PKR",
+        "items": [
+          {
+            "product": {
+              "id": 501,
+              "name": "Laptop",
+              "specs": {
+                "cpu": "i7",
+                "ram": "16GB",
+                "storage": {
+                  "type": "SSD",
+                  "options": ["256GB", "512GB", "1TB"]
+                }
+              },
+              "tags": ["electronics", "computers"]
+            },
+            "quantity": 1
+          },
+          {
+            "product": {
+              "id": 502,
+              "name": "Mouse",
+              "specs": {
+                "type": "Wireless",
+                "features": ["LED", "Silent Click", "Rechargeable"]
+              },
+              "tags": ["accessories"]
+            },
+            "quantity": 2
+          }
+        ],
+        "shipping": {
+          "method": "home-delivery",
+          "tracking": {
+            "status": "in-transit",
+            "history": [
+              { "time": "10:00", "location": "Warehouse" },
+              { "time": "14:00", "location": "Airport" }
+            ]
+          }
+        }
+      },
+      {
+        "orderId": 9002,
+        "date": "2025-11-22",
+        "amount": 1200,
+        "currency": "PKR",
+        "items": [
+          {
+            "product": {
+              "id": 600,
+              "name": "USB Cable",
+              "specs": {
+                "type": "Type-C",
+                "lengthOptions": ["1m", "2m"]
+              },
+              "tags": ["cables"]
+            },
+            "quantity": 3
+          }
+        ],
+        "shipping": {
+          "method": "pickup",
+          "tracking": null
+        }
+      }
+    ],
+
+    "systemLogs": [
+      {
+        "logId": 1,
+        "action": "login",
+        "metadata": {
+          "ip": "192.168.1.10",
+          "device": {
+            "type": "mobile",
+            "os": "Android",
+            "network": {
+              "carrier": "Jazz",
+              "speedMbps": 40
+            }
+          }
+        }
+      },
+      {
+        "logId": 2,
+        "action": "order_created",
+        "metadata": {
+          "orderId": 9001,
+          "details": {
+            "from": "mobile-app",
+            "itemsCount": 3
+          }
+        }
+      }
+    ]
+  }
+}
